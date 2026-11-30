@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>InfraOps Console // NOC Notebook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,6 @@
       --mono: 'JetBrains Mono', 'Consolas', monospace;
       --sans: 'Inter', system-ui, -apple-system, sans-serif;
 
-      /* Colores de la página principal: solo rojo y negro */
       --page-rgb-1: #dc2626;
       --page-rgb-2: #7f1d1d;
       --page-rgb-3: #ef4444;
@@ -41,14 +40,6 @@
     }
 
     body[data-page="2"] {
-      --page-rgb-1: #dc2626;
-      --page-rgb-2: #991b1b;
-      --page-rgb-3: #ef4444;
-      --page-rgb-4: #0a0a0a;
-      --page-accent: #ef4444;
-    }
-
-    body[data-page="3"] {
       --page-rgb-1: #991b1b;
       --page-rgb-2: #450a0a;
       --page-rgb-3: #dc2626;
@@ -56,7 +47,7 @@
       --page-accent: #ef4444;
     }
 
-    body[data-page="4"] {
+    body[data-page="3"] {
       --page-rgb-1: #dc2626;
       --page-rgb-2: #7f1d1d;
       --page-rgb-3: #ef4444;
@@ -64,10 +55,18 @@
       --page-accent: #ef4444;
     }
 
+    body[data-page="4"] {
+      --page-rgb-1: #dc2626;
+      --page-rgb-2: #450a0a;
+      --page-rgb-3: #ef4444;
+      --page-rgb-4: #09090b;
+      --page-accent: #ef4444;
+    }
+
     body[data-page="5"] {
       --page-rgb-1: #b91c1c;
-      --page-rgb-2: #450a0a;
-      --page-rgb-3: #dc2626;
+      --page-rgb-2: #7f1d1d;
+      --page-rgb-3: #ef4444;
       --page-rgb-4: #050505;
       --page-accent: #ef4444;
     }
@@ -76,6 +75,14 @@
       --page-rgb-1: #991b1b;
       --page-rgb-2: #450a0a;
       --page-rgb-3: #dc2626;
+      --page-rgb-4: #09090b;
+      --page-accent: #ef4444;
+    }
+
+    body[data-page="7"] {
+      --page-rgb-1: #dc2626;
+      --page-rgb-2: #7f1d1d;
+      --page-rgb-3: #ef4444;
       --page-rgb-4: #050505;
       --page-accent: #ef4444;
     }
@@ -86,10 +93,19 @@
       100% { background-position: 0% 50%; }
     }
 
+    @keyframes menuDropIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -97,16 +113,18 @@
       background-color: var(--bg-0);
       color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* ================= LOGIN SCREEN (AZUL ORIGINAL INTACTO) ================= */
+    /* ================= LOGIN SCREEN ================= */
     #login-screen {
       position: relative;
       z-index: 1;
       display: flex;
       min-height: 100vh;
+      min-height: 100dvh;
       width: 100%;
     }
 
@@ -131,7 +149,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 3rem 3.5rem;
+      padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem);
       background: rgba(6, 12, 24, 0.45);
       backdrop-filter: blur(6px);
     }
@@ -140,12 +158,12 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 370px;
+      max-width: 390px;
       margin: 0 auto;
-      padding: 1.75rem;
+      padding: clamp(1.35rem, 3vw, 1.75rem);
       border-radius: 16px;
-      background: rgba(8, 16, 30, 0.36);
-      backdrop-filter: blur(7px);
+      background: rgba(8, 16, 30, 0.44);
+      backdrop-filter: blur(8px);
       box-shadow: 0 0 32px rgba(0, 229, 255, 0.25);
     }
 
@@ -187,6 +205,7 @@
       background: #ef4444;
       box-shadow: 0 0 9px #ef4444;
       animation: pulse 2s infinite;
+      flex-shrink: 0;
     }
 
     #login-screen .dot-live {
@@ -200,7 +219,7 @@
     }
 
     .login-title {
-      font-size: 1.9rem;
+      font-size: clamp(1.5rem, 3.6vw, 1.85rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       background: linear-gradient(135deg, #ffffff 25%, #7dd3fc);
@@ -212,7 +231,7 @@
     .login-sub {
       color: #e2e8f0;
       font-size: 0.88rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
       line-height: 1.45;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
@@ -228,33 +247,34 @@
 
     #login-screen input {
       width: 100%;
-      background: rgba(6, 12, 24, 0.28);
+      background: rgba(6, 12, 24, 0.34);
       backdrop-filter: blur(2px);
       border: 1px solid rgba(255, 255, 255, 0.32);
       color: #ffffff;
-      padding: 0.65rem 0.85rem;
+      padding: 0.72rem 0.85rem;
       border-radius: 9px;
-      font-size: 0.88rem;
+      font-size: 16px;
       font-family: var(--mono);
       outline: none;
     }
 
     #login-screen input:focus {
-      background: rgba(6, 14, 28, 0.48);
+      background: rgba(6, 14, 28, 0.52);
       border-color: #38bdf8;
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
     }
 
     .login-btn {
       width: 100%;
+      min-height: 46px;
       margin-top: 0.55rem;
-      padding: 0.76rem;
+      padding: 0.78rem;
       background: linear-gradient(135deg, #00f0ff, #2563eb);
       color: #04101c;
       border: none;
       border-radius: 9px;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       cursor: pointer;
       box-shadow: 0 0 16px rgba(0, 229, 255, 0.28);
     }
@@ -282,14 +302,15 @@
       filter: brightness(0.95) contrast(1.05) saturate(1.12);
     }
 
-    /* ================= APP / NOTEBOOK LAYOUT (ROJO Y NEGRO, BORDES FINOS) ================= */
+    /* ================= APP / NOTEBOOK LAYOUT ================= */
     #app-screen {
       position: relative;
       z-index: 1;
       display: none;
+      width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 1.15rem 1.25rem 3rem;
+      padding: clamp(0.75rem, 2.5vw, 1.25rem) clamp(0.75rem, 2.5vw, 1.25rem) 2.5rem;
     }
 
     .rgb-frame {
@@ -341,9 +362,9 @@
       backdrop-filter: blur(10px);
       border: 1px solid rgba(220, 38, 38, 0.25);
       color: #ffffff;
-      padding: 0.65rem 0.85rem;
+      padding: 0.7rem 0.85rem;
       border-radius: 9px;
-      font-size: 0.88rem;
+      font-size: 16px;
       font-family: var(--sans);
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
@@ -352,7 +373,7 @@
     #app-screen input[type="text"],
     #app-screen input[type="number"] {
       font-family: var(--mono);
-      font-size: 0.85rem;
+      font-size: 16px;
     }
 
     #app-screen input:focus,
@@ -372,6 +393,7 @@
       background: linear-gradient(135deg, var(--page-rgb-1), var(--page-rgb-2));
       color: #ffffff;
       border: none;
+      min-height: 42px;
       padding: 0.65rem 1.1rem;
       border-radius: 9px;
       font-weight: 800;
@@ -381,6 +403,10 @@
       white-space: nowrap;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
       box-shadow: 0 0 14px rgba(185, 28, 28, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
     }
 
     .btn:hover {
@@ -399,10 +425,10 @@
     }
 
     .btn-ghost {
-      background: rgba(10, 10, 12, 0.84);
+      background: rgba(10, 10, 12, 0.86);
       backdrop-filter: blur(8px);
       color: #ffffff;
-      border: 1px solid rgba(220, 38, 38, 0.28);
+      border: 1px solid rgba(220, 38, 38, 0.32);
       font-weight: 600;
       text-shadow: none;
       box-shadow: none;
@@ -419,13 +445,14 @@
       border: 1px solid rgba(239, 68, 68, 0.45);
       text-shadow: none;
       box-shadow: none;
+      min-height: 36px;
     }
 
     .window-dots {
       display: flex;
       align-items: center;
       gap: 0.45rem;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
       padding-left: 0.25rem;
     }
 
@@ -439,24 +466,28 @@
     .w-yellow { background: #991b1b; box-shadow: 0 0 8px rgba(153, 27, 27, 0.85); }
     .w-green { background: #450a0a; border: 1px solid #ef4444; box-shadow: 0 0 8px rgba(220, 38, 38, 0.75); }
 
+    /* ================= TOPBAR + MENÚ DESPLEGABLE ================= */
     .topbar {
+      position: relative;
+      z-index: 30;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
-      padding: 0.85rem 1.25rem;
-      background: linear-gradient(135deg, rgba(8, 8, 10, 0.86), rgba(34, 7, 7, 0.84));
+      gap: 0.85rem;
+      padding: 0.85rem 1.15rem;
+      background: linear-gradient(135deg, rgba(8, 8, 10, 0.88), rgba(34, 7, 7, 0.86));
       backdrop-filter: blur(12px);
       border-radius: 14px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.8rem;
+      min-width: 0;
     }
 
     .brand-badge {
@@ -471,6 +502,7 @@
       font-family: var(--mono);
       font-weight: 800;
       font-size: 0.95rem;
+      flex-shrink: 0;
     }
 
     .brand h1 {
@@ -494,17 +526,129 @@
       text-transform: uppercase;
     }
 
-    .brand span.sub-desc {
-      font-size: 0.78rem;
-      color: #d4d4d8;
-      display: block;
-      margin-top: 0.1rem;
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .dropdown-nav {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      background: rgba(14, 10, 10, 0.92);
+      color: #ffffff;
+      border: 1px solid rgba(239, 68, 68, 0.48);
+      min-height: 42px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: all 0.2s ease;
+    }
+
+    .dropdown-toggle:hover,
+    .dropdown-toggle[aria-expanded="true"] {
+      background: rgba(45, 10, 10, 0.95);
+      border-color: var(--page-accent);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.3);
+    }
+
+    .dropdown-caret {
+      font-size: 0.7rem;
+      color: #fca5a5;
+      transition: transform 0.2s ease;
+    }
+
+    .dropdown-toggle[aria-expanded="true"] .dropdown-caret {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.5rem);
+      min-width: 280px;
+      background: linear-gradient(155deg, rgba(10, 10, 12, 0.98), rgba(34, 7, 7, 0.96));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(239, 68, 68, 0.48);
+      border-radius: 12px;
+      padding: 0.45rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78);
+      display: none;
+      flex-direction: column;
+      gap: 0.3rem;
+      z-index: 100;
+      animation: menuDropIn 0.16s ease;
+    }
+
+    .dropdown-menu.open {
+      display: flex;
+    }
+
+    .dropdown-header {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: #fca5a5;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.65rem 0.25rem;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(220, 38, 38, 0.22);
+      margin-bottom: 0.15rem;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      color: #e4e4e7;
+      padding: 0.6rem 0.72rem;
+      text-align: left;
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      transition: all 0.16s ease;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(153, 27, 27, 0.35);
+      color: #ffffff;
+    }
+
+    .dropdown-item.active {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.45), rgba(69, 10, 10, 0.75));
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #ffffff;
+    }
+
+    .dropdown-badge {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: #fca5a5;
+      background: rgba(10, 10, 12, 0.85);
+      padding: 0.14rem 0.42rem;
+      border-radius: 5px;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      flex-shrink: 0;
     }
 
     .user-bar {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.6rem;
     }
 
     .user-pill {
@@ -513,10 +657,12 @@
       gap: 0.45rem;
       background: rgba(10, 10, 12, 0.88);
       border: 1px solid rgba(239, 68, 68, 0.45);
+      min-height: 42px;
       padding: 0.42rem 0.85rem;
       border-radius: 999px;
       font-size: 0.8rem;
       color: #f5f5f5;
+      max-width: 210px;
     }
 
     .user-pill .dot-live {
@@ -527,77 +673,25 @@
     .user-pill strong {
       font-family: var(--mono);
       color: #ef4444;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .notebook-wrapper {
       display: flex;
       align-items: flex-start;
-    }
-
-    .notebook-tabs {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      padding-top: 1.1rem;
-      width: 235px;
-      flex-shrink: 0;
-      z-index: 2;
-    }
-
-    .tab-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-align: left;
-      background: linear-gradient(135deg, rgba(9, 9, 11, 0.86), rgba(32, 7, 7, 0.84));
-      backdrop-filter: blur(12px);
-      color: #e4e4e7;
-      border: 1px solid rgba(220, 38, 38, 0.22);
-      border-right: none;
-      padding: 0.78rem 0.95rem;
-      border-radius: 13px 0 0 13px;
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .tab-bar {
-      width: 3px;
-      height: 22px;
-      border-radius: 99px;
-      background: var(--accent-tab);
-      opacity: 0.7;
-      transition: all 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .tab-btn:hover {
-      background: linear-gradient(135deg, rgba(16, 10, 10, 0.94), rgba(52, 9, 9, 0.92));
-      color: #ffffff;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, rgba(18, 9, 9, 0.95), rgba(69, 10, 10, 0.92));
-      color: #ffffff;
-      border-color: var(--page-accent);
-      border-right: none;
-      margin-right: -1px;
-      box-shadow: -6px 4px 20px rgba(0, 0, 0, 0.5);
-    }
-
-    .tab-btn.active .tab-bar {
-      opacity: 1;
-      height: 28px;
-      box-shadow: 0 0 12px var(--accent-tab);
+      width: 100%;
     }
 
     .notebook-sheet {
       flex: 1;
+      width: 100%;
+      min-width: 0;
       background: linear-gradient(145deg, rgba(8, 8, 10, 0.84), rgba(26, 7, 7, 0.82));
       backdrop-filter: blur(12px);
       border-radius: 16px;
-      padding: 1.75rem 2.1rem 1.65rem 2.35rem;
+      padding: clamp(1.1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 2.1rem) 1.5rem clamp(1rem, 3.2vw, 2.35rem);
       min-height: 540px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
       display: flex;
@@ -638,12 +732,12 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       padding-bottom: 1rem;
-      margin-bottom: 1.45rem;
+      margin-bottom: 1.35rem;
       border-bottom: 1px solid rgba(220, 38, 38, 0.22);
     }
 
     .page-header h2 {
-      font-size: 1.22rem;
+      font-size: clamp(1.05rem, 2.8vw, 1.24rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #ffffff;
@@ -663,7 +757,7 @@
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
 
     .grid-3 {
@@ -672,12 +766,16 @@
       gap: 1rem;
     }
 
+    .log-title-col {
+      grid-column: span 2;
+    }
+
     .sub-panel {
       background: linear-gradient(160deg, rgba(10, 10, 12, 0.86), rgba(32, 7, 7, 0.82));
       backdrop-filter: blur(10px);
       border-radius: 13px;
-      padding: 1.2rem;
-      margin-bottom: 1.2rem;
+      padding: clamp(0.95rem, 2.5vw, 1.2rem);
+      margin-bottom: 1.15rem;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
     }
 
@@ -686,25 +784,39 @@
     }
 
     .sub-panel h3 {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       color: var(--page-accent);
+    }
+
+    .path-note {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: #fca5a5;
+      background: rgba(10, 8, 8, 0.88);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.85rem;
+      word-break: break-all;
     }
 
     .kv-list {
       display: flex;
       flex-direction: column;
-      gap: 0.42rem;
+      gap: 0.45rem;
     }
 
     .kv-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.52rem 0.7rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.56rem 0.75rem;
       border-radius: 7px;
       background: rgba(8, 8, 10, 0.84);
       border: 1px solid rgba(220, 38, 38, 0.18);
@@ -720,6 +832,7 @@
       color: var(--page-accent);
       font-size: 0.86rem;
       font-weight: 700;
+      word-break: break-all;
     }
 
     .cmd-box {
@@ -731,7 +844,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.8rem;
-      margin-top: 0.85rem;
+      margin-top: 0.75rem;
     }
 
     .cmd-box code {
@@ -746,6 +859,7 @@
       background: rgba(16, 7, 7, 0.92);
       color: var(--page-accent);
       border: 1px solid rgba(239, 68, 68, 0.48);
+      min-height: 38px;
       padding: 0.45rem 0.85rem;
       border-radius: 7px;
       font-family: var(--mono);
@@ -754,7 +868,7 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      min-width: 78px;
+      min-width: 84px;
       text-align: center;
       transition: all 0.18s;
     }
@@ -769,12 +883,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      margin-top: 1.65rem;
+      margin-top: 1.5rem;
       padding-top: 1rem;
       border-top: 1px solid rgba(220, 38, 38, 0.22);
       font-family: var(--mono);
       font-size: 0.78rem;
       color: #f5f5f5;
+      text-align: center;
     }
 
     .log-list {
@@ -782,9 +897,9 @@
       flex-direction: column;
       gap: 0.7rem;
       margin-top: 1rem;
-      max-height: 320px;
+      max-height: 360px;
       overflow-y: auto;
-      padding-right: 0.25rem;
+      padding-right: 0.2rem;
     }
 
     .log-item {
@@ -797,7 +912,13 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 1rem;
+      gap: 0.85rem;
+    }
+
+    .log-item-body {
+      min-width: 0;
+      flex: 1;
+      word-break: break-word;
     }
 
     .log-meta {
@@ -805,6 +926,10 @@
       font-size: 0.73rem;
       color: #e4e4e7;
       margin-bottom: 0.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
     }
 
     .log-tag {
@@ -813,7 +938,6 @@
       border-radius: 5px;
       font-weight: 700;
       font-size: 0.68rem;
-      margin-right: 0.4rem;
       background: rgba(20, 7, 7, 0.92);
       color: var(--page-accent);
       border: 1px solid rgba(239, 68, 68, 0.45);
@@ -824,49 +948,89 @@
         flex-direction: column;
       }
       .login-visual {
-        min-height: 220px;
+        min-height: 200px;
         flex: none;
       }
       .login-visual::after {
-        background: linear-gradient(180deg, rgba(6, 12, 24, 0) 60%, rgba(6, 12, 24, 0.78) 100%);
+        background: linear-gradient(180deg, rgba(6, 12, 24, 0) 55%, rgba(6, 12, 24, 0.84) 100%);
       }
       .login-form-side {
-        padding: 2rem 1.4rem;
+        flex: 1;
+        justify-content: flex-start;
+        padding: 1.5rem 1rem 2.5rem;
       }
       .notebook-wrapper {
         flex-direction: column;
       }
-      .notebook-tabs {
-        flex-direction: row;
-        width: 100%;
-        overflow-x: auto;
-        padding-top: 0;
-        padding-bottom: 0.55rem;
-      }
-      .tab-btn {
-        border-right: 1px solid rgba(220, 38, 38, 0.24);
-        border-radius: 11px;
-        white-space: nowrap;
-        flex-shrink: 0;
-        padding: 0.68rem 0.95rem;
-      }
-      .tab-btn.active {
-        margin-right: 0;
-        border-color: var(--page-accent);
-      }
       .notebook-sheet {
         width: 100%;
-        padding: 1.35rem 1.15rem;
+        min-height: auto;
+        padding: 1.2rem 1rem;
       }
       .notebook-sheet::before {
         display: none;
       }
-      .grid-2, .grid-3 {
+      .grid-2,
+      .grid-3 {
         grid-template-columns: 1fr;
+      }
+      .log-title-col {
+        grid-column: span 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.85rem;
+      }
+      .topbar-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .dropdown-nav {
+        flex: 1;
+      }
+      .dropdown-toggle {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .dropdown-menu {
+        left: 0;
+        right: 0;
+        min-width: 100%;
+      }
+      .user-bar {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .user-pill {
+        flex: 1;
+      }
+      .cmd-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-copy {
+        width: 100%;
+      }
+      .log-item {
+        flex-direction: column;
+      }
+      .log-item .btn-danger {
+        width: 100%;
       }
       .notebook-footer {
         flex-wrap: wrap;
-        justify-content: center;
+      }
+      .notebook-footer .btn {
+        flex: 1;
+      }
+      #page-indicator {
+        order: -1;
+        width: 100%;
+        padding-bottom: 0.35rem;
       }
     }
   </style>
@@ -875,14 +1039,14 @@
 
   <div id="app-bg-layer" aria-hidden="true"></div>
 
-  <!-- ================= PANTALLA DE ACCESO (AZUL ORIGINAL) ================= -->
+  <!-- ================= PANTALLA DE ACCESO ================= -->
   <section id="login-screen">
     <div class="login-visual"></div>
     <div class="login-form-side">
       <div class="login-box">
         <div class="sys-pill"><span class="dot-live"></span> NOC ONLINE // v2.4</div>
         <div class="login-title">InfraOps Console</div>
-        <div class="login-sub">Cuaderno Operativo de Redes, Servidores Linux/GlassFish y Active Directory.</div>
+        <div class="login-sub">Cuaderno Operativo de Redes y Servidores.</div>
 
         <form id="login-form">
           <div class="field">
@@ -900,7 +1064,7 @@
     </div>
   </section>
 
-  <!-- ================= CONSOLA TIPO CUADERNO (UNA PÁGINA POR MÓDULO) ================= -->
+  <!-- ================= CONSOLA TIPO CUADERNO ================= -->
   <main id="app-screen">
     <div class="window-dots" aria-hidden="true">
       <span class="w-dot w-red"></span>
@@ -913,51 +1077,64 @@
         <div class="brand-badge">IO</div>
         <div>
           <h1>InfraOps Console <span class="noc-tag">NOC</span></h1>
-          <span class="sub-desc">Cuaderno técnico con una sección por página</span>
         </div>
       </div>
 
-      <div class="user-bar">
-        <div class="user-pill"><span class="dot-live"></span> OP: <strong id="current-user">—</strong></div>
-        <button class="btn btn-ghost" onclick="logout()">Cerrar sesión</button>
+      <div class="topbar-controls">
+        <div class="dropdown-nav" id="module-dropdown">
+          <button type="button" class="dropdown-toggle" id="dropdown-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleDropdown(event)">
+            <span id="dropdown-current-label">Calculadora IPv4 / CIDR</span>
+            <span class="dropdown-caret">▼</span>
+          </button>
+
+          <div class="dropdown-menu" id="dropdown-menu" role="menu">
+            <div class="dropdown-header">Módulos</div>
+            <button type="button" class="dropdown-item active" role="menuitem" onclick="selectFromDropdown(0)">
+              <span>Calculadora IPv4 / CIDR</span>
+              <span class="dropdown-badge">RED</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectFromDropdown(1)">
+              <span>Bloque Estático DHCP</span>
+              <span class="dropdown-badge">DHCP</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectFromDropdown(2)">
+              <span>Dominios GlassFish</span>
+              <span class="dropdown-badge">GF</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectFromDropdown(3)">
+              <span>Archivos .war</span>
+              <span class="dropdown-badge">WAR</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectFromDropdown(4)">
+              <span>Comandos Linux &amp; Apache</span>
+              <span class="dropdown-badge">CLI</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectFromDropdown(5)">
+              <span>Active Directory &amp; Claves</span>
+              <span class="dropdown-badge">AD</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectFromDropdown(6)">
+              <span>Permisos Linux</span>
+              <span class="dropdown-badge">CHMOD</span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitem" onclick="selectFromDropdown(7)">
+              <span>Historial de Tareas</span>
+              <span class="dropdown-badge">LOGS</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="user-bar">
+          <div class="user-pill"><span class="dot-live"></span> OP: <strong id="current-user">—</strong></div>
+          <button class="btn btn-ghost" onclick="logout()">Cerrar sesión</button>
+        </div>
       </div>
     </header>
 
     <div class="notebook-wrapper">
-      <nav class="notebook-tabs" aria-label="Páginas dedicadas">
-        <button class="tab-btn active" style="--accent-tab: #ef4444;" onclick="openPage(0)">
-          <span class="tab-bar"></span>
-          <span>Calculadora IPv4 / CIDR</span>
-        </button>
-        <button class="tab-btn" style="--accent-tab: #dc2626;" onclick="openPage(1)">
-          <span class="tab-bar"></span>
-          <span>Bloque Estático DHCP</span>
-        </button>
-        <button class="tab-btn" style="--accent-tab: #ef4444;" onclick="openPage(2)">
-          <span class="tab-bar"></span>
-          <span>Dominios GlassFish</span>
-        </button>
-        <button class="tab-btn" style="--accent-tab: #dc2626;" onclick="openPage(3)">
-          <span class="tab-bar"></span>
-          <span>Comandos Linux &amp; Apache</span>
-        </button>
-        <button class="tab-btn" style="--accent-tab: #ef4444;" onclick="openPage(4)">
-          <span class="tab-bar"></span>
-          <span>Active Directory &amp; Claves</span>
-        </button>
-        <button class="tab-btn" style="--accent-tab: #dc2626;" onclick="openPage(5)">
-          <span class="tab-bar"></span>
-          <span>Permisos Linux</span>
-        </button>
-        <button class="tab-btn" style="--accent-tab: #ef4444;" onclick="openPage(6)">
-          <span class="tab-bar"></span>
-          <span>Historial de Tareas</span>
-        </button>
-      </nav>
-
       <div class="notebook-sheet rgb-frame">
         <div>
-          <!-- PÁGINA DEDICADA 1: CALCULADORA IPv4 / CIDR -->
+          <!-- PÁGINA 0: CALCULADORA IPv4 / CIDR -->
           <section class="page-section active" id="page-0">
             <div class="page-header">
               <h2>Calculadora de Subred IPv4</h2>
@@ -969,11 +1146,11 @@
               <div class="grid-2">
                 <div class="field">
                   <label for="ip-input">Dirección IP</label>
-                  <input type="text" id="ip-input" value="192.168.10.50" oninput="calcSubnet()" />
+                  <input type="text" id="ip-input" value="192.168.10.50" inputmode="decimal" oninput="calcSubnet(true)" />
                 </div>
                 <div class="field">
                   <label for="cidr-select">Prefijo CIDR</label>
-                  <select id="cidr-select" onchange="calcSubnet()"></select>
+                  <select id="cidr-select" onchange="calcSubnet(true)"></select>
                 </div>
               </div>
 
@@ -988,7 +1165,7 @@
             </div>
           </section>
 
-          <!-- PÁGINA DEDICADA 2: BLOQUE ESTÁTICO DHCP -->
+          <!-- PÁGINA 1: BLOQUE ESTÁTICO DHCP -->
           <section class="page-section" id="page-1">
             <div class="page-header">
               <h2>Bloque Estático DHCP (dhcpd.conf)</h2>
@@ -999,15 +1176,15 @@
               <h3>RESERVA ESTÁTICA</h3>
               <div class="field">
                 <label for="dhcp-host">Nombre del Equipo (Hostname)</label>
-                <input type="text" id="dhcp-host" value="pc-soporte-01" oninput="buildDhcp()" />
+                <input type="text" id="dhcp-host" value="pc-soporte-01" oninput="buildDhcp(true)" />
               </div>
               <div class="field">
                 <label for="dhcp-mac">Dirección MAC</label>
-                <input type="text" id="dhcp-mac" value="00:11:22:33:44:55" oninput="buildDhcp()" />
+                <input type="text" id="dhcp-mac" value="00:11:22:33:44:55" oninput="buildDhcp(true)" />
               </div>
               <div class="field">
                 <label for="dhcp-ip">IP Fija Asignada</label>
-                <input type="text" id="dhcp-ip" value="192.168.10.120" oninput="buildDhcp()" />
+                <input type="text" id="dhcp-ip" value="192.168.10.120" inputmode="decimal" oninput="buildDhcp(true)" />
               </div>
 
               <div class="cmd-box rgb-frame">
@@ -1017,185 +1194,193 @@
             </div>
           </section>
 
-          <!-- PÁGINA DEDICADA 3: DOMINIOS GLASSFISH -->
+          <!-- PÁGINA 2: DOMINIOS GLASSFISH -->
           <section class="page-section" id="page-2">
             <div class="page-header">
-              <h2>Administración de Dominios GlassFish</h2>
+              <h2>Dominios GlassFish (asadmin)</h2>
               <span class="page-badge">GLASSFISH</span>
             </div>
 
             <div class="sub-panel rgb-frame">
-              <h3>COMANDOS ASADMIN</h3>
-              <div class="grid-2">
-                <div class="field">
-                  <label for="gf-domain">Dominio</label>
-                  <select id="gf-domain" onchange="buildGfCmd()">
-                    <option value="HighDomain">HighDomain</option>
-                    <option value="MediumDomain">MediumDomain</option>
-                    <option value="domain1">domain1</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="gf-action">Acción asadmin</label>
-                  <select id="gf-action" onchange="buildGfCmd()">
-                    <option value="restart-domain">restart-domain</option>
-                    <option value="start-domain">start-domain</option>
-                    <option value="stop-domain">stop-domain</option>
-                    <option value="list-applications">list-applications</option>
-                    <option value="deploy">deploy (.war con --force)</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="gf-path">Ruta binario asadmin</label>
-                  <input type="text" id="gf-path" value="/opt/glassfish/bin/asadmin" oninput="buildGfCmd()" />
-                </div>
-                <div class="field">
-                  <label for="gf-war">Archivo .war (para deploy)</label>
-                  <input type="text" id="gf-war" value="/tmp/Pensionado.war" oninput="buildGfCmd()" />
-                </div>
+              <h3>CONTROL DE DOMINIOS E INSTANCIAS</h3>
+              <div class="field">
+                <label for="gf-domain">Dominio</label>
+                <select id="gf-domain" onchange="buildGfCmds()">
+                  <option value="HighDomain">HighDomain</option>
+                  <option value="MediumDomain">MediumDomain</option>
+                </select>
+              </div>
+
+              <div class="path-note" id="gf-node-path">
+                Ruta del nodo: opt/oracle/glassfish/nodes/localhost-HighDomain
               </div>
 
               <div class="cmd-box rgb-frame">
-                <code id="gf-output">/opt/glassfish/bin/asadmin restart-domain HighDomain</code>
-                <button class="btn-copy" onclick="copyText('gf-output', this)">Copiar</button>
+                <code id="gf-start-cmd">asadmin start-domain HighDomain</code>
+                <button class="btn-copy" onclick="copyText('gf-start-cmd', this)">Copiar</button>
+              </div>
+              <div class="cmd-box rgb-frame">
+                <code id="gf-list-inst-cmd">asadmin list-instances</code>
+                <button class="btn-copy" onclick="copyText('gf-list-inst-cmd', this)">Copiar</button>
+              </div>
+              <div class="cmd-box rgb-frame">
+                <code id="gf-start-inst-cmd">asadmin start-instances --node localhost-HighDomain</code>
+                <button class="btn-copy" onclick="copyText('gf-start-inst-cmd', this)">Copiar</button>
+              </div>
+              <div class="cmd-box rgb-frame">
+                <code id="gf-node-cd-cmd">cd opt/oracle/glassfish/nodes/localhost-HighDomain</code>
+                <button class="btn-copy" onclick="copyText('gf-node-cd-cmd', this)">Copiar</button>
               </div>
             </div>
           </section>
 
-          <!-- PÁGINA DEDICADA 4: COMANDOS LINUX & APACHE -->
+          <!-- PÁGINA 3: ARCHIVOS .WAR -->
           <section class="page-section" id="page-3">
             <div class="page-header">
-              <h2>Comandos Rápidos Linux &amp; Apache</h2>
-              <span class="page-badge">LINUX CLI</span>
+              <h2>Gestión de Archivos .war</h2>
+              <span class="page-badge">ARCHIVOS .WAR</span>
             </div>
 
             <div class="sub-panel rgb-frame">
-              <h3>PLANTILLAS DE TERMINAL</h3>
-              <div class="grid-2">
+              <h3>RUTA Y CONTROL DE .WAR</h3>
+              <div class="grid-3">
                 <div class="field">
-                  <label for="lx-preset">Plantilla de Comando</label>
-                  <select id="lx-preset" onchange="buildLinuxCmd()">
-                    <option value="tail">Monitorear server.log en vivo (tail -f)</option>
-                    <option value="grep">Buscar errores en logs (grep -i)</option>
-                    <option value="a2en">Habilitar VirtualHost Apache (a2ensite)</option>
-                    <option value="a2dis">Deshabilitar VirtualHost Apache (a2dissite)</option>
-                    <option value="rsync">Respaldo sincronizado (rsync -avz)</option>
-                    <option value="find">Buscar archivos grandes (+100MB)</option>
+                  <label for="war-domain">Dominio</label>
+                  <select id="war-domain" onchange="buildWarCmds()">
+                    <option value="HighDomain">HighDomain</option>
+                    <option value="MediumDomain">MediumDomain</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="lx-param">Ruta / Sitio / Patrón</label>
-                  <input type="text" id="lx-param" value="/opt/glassfish/domains/HighDomain/logs/server.log" oninput="buildLinuxCmd()" />
+                  <label for="war-instance">Instancia</label>
+                  <input type="text" id="war-instance" value="instance1" oninput="buildWarCmds()" />
+                </div>
+                <div class="field">
+                  <label for="war-file">Archivo .war</label>
+                  <input type="text" id="war-file" value="aplicacion.war" oninput="buildWarCmds()" />
+                </div>
+              </div>
+
+              <div class="path-note" id="war-app-path">
+                Ruta: opt/oracle/glassfish/nodes/localhost-HighDomain/instance1/applications/aplicacion
+              </div>
+
+              <div class="cmd-box rgb-frame">
+                <code id="war-cd-cmd">cd opt/oracle/glassfish/nodes/localhost-HighDomain/instance1/applications/aplicacion</code>
+                <button class="btn-copy" onclick="copyText('war-cd-cmd', this)">Copiar</button>
+              </div>
+              <div class="cmd-box rgb-frame">
+                <code id="war-ls-cmd">ls -la opt/oracle/glassfish/nodes/localhost-HighDomain/instance1/applications/aplicacion</code>
+                <button class="btn-copy" onclick="copyText('war-ls-cmd', this)">Copiar</button>
+              </div>
+              <div class="cmd-box rgb-frame">
+                <code id="war-extract-cmd">jar -xvf aplicacion.war</code>
+                <button class="btn-copy" onclick="copyText('war-extract-cmd', this)">Copiar</button>
+              </div>
+              <div class="cmd-box rgb-frame">
+                <code id="war-pack-cmd">jar -cvf aplicacion.war *</code>
+                <button class="btn-copy" onclick="copyText('war-pack-cmd', this)">Copiar</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PÁGINA 4: COMANDOS LINUX & APACHE -->
+          <section class="page-section" id="page-4">
+            <div class="page-header">
+              <h2>Comandos Linux &amp; Apache</h2>
+              <span class="page-badge">LINUX / APACHE</span>
+            </div>
+
+            <div class="sub-panel rgb-frame">
+              <h3>DIAGNÓSTICO Y SERVICIOS</h3>
+              <div class="field">
+                <label for="cli-service">Servicio / Ruta de Log</label>
+                <input type="text" id="cli-service" value="apache2" oninput="buildCliCmds()" />
+              </div>
+
+              <div class="cmd-box rgb-frame">
+                <code id="cli-status-cmd">systemctl status apache2 --no-pager</code>
+                <button class="btn-copy" onclick="copyText('cli-status-cmd', this)">Copiar</button>
+              </div>
+              <div class="cmd-box rgb-frame">
+                <code id="cli-config-cmd">apachectl configtest</code>
+                <button class="btn-copy" onclick="copyText('cli-config-cmd', this)">Copiar</button>
+              </div>
+              <div class="cmd-box rgb-frame">
+                <code id="cli-log-cmd">tail -n 100 /var/log/apache2/error.log</code>
+                <button class="btn-copy" onclick="copyText('cli-log-cmd', this)">Copiar</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PÁGINA 5: ACTIVE DIRECTORY & CLAVES -->
+          <section class="page-section" id="page-5">
+            <div class="page-header">
+              <h2>Active Directory &amp; Claves</h2>
+              <span class="page-badge">ACTIVE DIRECTORY</span>
+            </div>
+
+            <div class="sub-panel rgb-frame">
+              <h3>GESTIÓN DE CUENTAS Y CONTRASEÑAS</h3>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="ad-user">Usuario AD (sAMAccountName)</label>
+                  <input type="text" id="ad-user" value="jdoe" oninput="buildAdCmds()" />
+                </div>
+                <div class="field">
+                  <label for="ad-pass">Nueva Contraseña Temporal</label>
+                  <input type="text" id="ad-pass" value="TempPass#2026" oninput="buildAdCmds()" />
                 </div>
               </div>
 
               <div class="cmd-box rgb-frame">
-                <code id="lx-output">tail -n 100 -f /opt/glassfish/domains/HighDomain/logs/server.log</code>
-                <button class="btn-copy" onclick="copyText('lx-output', this)">Copiar</button>
+                <code id="ad-unlock-cmd">Unlock-ADAccount -Identity "jdoe"</code>
+                <button class="btn-copy" onclick="copyText('ad-unlock-cmd', this)">Copiar</button>
+              </div>
+              <div class="cmd-box rgb-frame">
+                <code id="ad-reset-cmd">Set-ADAccountPassword -Identity "jdoe" -NewPassword (ConvertTo-SecureString "TempPass#2026" -AsPlainText -Force) -Reset</code>
+                <button class="btn-copy" onclick="copyText('ad-reset-cmd', this)">Copiar</button>
               </div>
             </div>
           </section>
 
-          <!-- PÁGINA DEDICADA 5: ACTIVE DIRECTORY & CLAVES -->
-          <section class="page-section" id="page-4">
+          <!-- PÁGINA 6: PERMISOS LINUX -->
+          <section class="page-section" id="page-6">
             <div class="page-header">
-              <h2>Active Directory &amp; Generador de Claves</h2>
-              <span class="page-badge">IAM &amp; CLAVES</span>
-            </div>
-
-            <div class="grid-2">
-              <div class="sub-panel rgb-frame">
-                <h3>ACTIVE DIRECTORY (POWERSHELL)</h3>
-                <div class="field">
-                  <label for="ad-action">Acción sobre Cuenta</label>
-                  <select id="ad-action" onchange="buildAdCmd()">
-                    <option value="unlock">Desbloquear cuenta</option>
-                    <option value="info">Consultar estado y expiración</option>
-                    <option value="enable">Habilitar cuenta</option>
-                    <option value="disable">Deshabilitar cuenta</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="ad-user">Usuario de Red (SamAccountName)</label>
-                  <input type="text" id="ad-user" value="j.perez" oninput="buildAdCmd()" />
-                </div>
-
-                <div class="cmd-box rgb-frame">
-                  <code id="ad-output">Unlock-ADAccount -Identity j.perez</code>
-                  <button class="btn-copy" onclick="copyText('ad-output', this)">Copiar</button>
-                </div>
-              </div>
-
-              <div class="sub-panel rgb-frame">
-                <h3>GENERADOR DE CLAVE SEGURA</h3>
-                <div class="grid-2">
-                  <div class="field">
-                    <label for="pw-len">Longitud</label>
-                    <input type="number" id="pw-len" value="18" min="8" max="64" oninput="genPassword()" />
-                  </div>
-                  <div class="field" style="display:flex; align-items:flex-end; padding-bottom:0.5rem;">
-                    <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; margin:0;">
-                      <input type="checkbox" id="pw-symbols" checked onchange="genPassword()" style="width:auto;" />
-                      Símbolos (!@#$%)
-                    </label>
-                  </div>
-                </div>
-
-                <div class="cmd-box rgb-frame">
-                  <code id="pw-output">is49n9@q0HVSPY0_%f</code>
-                  <div style="display:flex; gap:0.45rem; flex-shrink:0;">
-                    <button class="btn btn-ghost" onclick="genPassword()" title="Generar otra" style="padding:0.45rem 0.65rem;">Nueva</button>
-                    <button class="btn-copy" onclick="copyText('pw-output', this)">Copiar</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- PÁGINA DEDICADA 6: PERMISOS LINUX -->
-          <section class="page-section" id="page-5">
-            <div class="page-header">
-              <h2>Permisos Linux (chmod y chown -R)</h2>
+              <h2>Permisos Linux (chmod / chown)</h2>
               <span class="page-badge">PERMISOS</span>
             </div>
 
             <div class="sub-panel rgb-frame">
-              <h3>CONFIGURACIÓN DE RUTAS Y PROPIETARIOS</h3>
+              <h3>PROPIETARIO Y PERMISOS</h3>
               <div class="grid-3">
                 <div class="field">
-                  <label for="perm-mode">Modo chmod</label>
-                  <select id="perm-mode" onchange="buildPermCmd()">
-                    <option value="755">755 (rwxr-xr-x) — Directorios / Scripts</option>
-                    <option value="644">644 (rw-r--r--) — Archivos Web / Config</option>
-                    <option value="600">600 (rw-------) — Llaves SSH / Privado</option>
-                    <option value="775">775 (rwxrwxr-x) — Carpeta compartida grupo</option>
-                  </select>
+                  <label for="perm-owner">Usuario:Grupo</label>
+                  <input type="text" id="perm-owner" value="root:root" oninput="buildPermCmds()" />
                 </div>
                 <div class="field">
-                  <label for="perm-owner">Propietario:Grupo</label>
-                  <input type="text" id="perm-owner" value="glassfish:glassfish" oninput="buildPermCmd()" />
+                  <label for="perm-mode">Modo Octal (chmod)</label>
+                  <input type="text" id="perm-mode" value="0755" oninput="buildPermCmds()" />
                 </div>
                 <div class="field">
-                  <label for="perm-target">Ruta destino</label>
-                  <input type="text" id="perm-target" value="/opt/glassfish/domains" oninput="buildPermCmd()" />
+                  <label for="perm-path">Ruta Objetivo</label>
+                  <input type="text" id="perm-path" value="/var/www/html" oninput="buildPermCmds()" />
                 </div>
               </div>
 
-              <div class="grid-2">
-                <div class="cmd-box rgb-frame">
-                  <code id="chmod-output">chmod 755 /opt/glassfish/domains</code>
-                  <button class="btn-copy" onclick="copyText('chmod-output', this)">Copiar</button>
-                </div>
-                <div class="cmd-box rgb-frame">
-                  <code id="chown-output">chown -R glassfish:glassfish /opt/glassfish/domains</code>
-                  <button class="btn-copy" onclick="copyText('chown-output', this)">Copiar</button>
-                </div>
+              <div class="cmd-box rgb-frame">
+                <code id="perm-chown-cmd">chown -R root:root /var/www/html</code>
+                <button class="btn-copy" onclick="copyText('perm-chown-cmd', this)">Copiar</button>
+              </div>
+              <div class="cmd-box rgb-frame">
+                <code id="perm-chmod-cmd">chmod -R 0755 /var/www/html</code>
+                <button class="btn-copy" onclick="copyText('perm-chmod-cmd', this)">Copiar</button>
               </div>
             </div>
           </section>
 
-          <!-- PÁGINA DEDICADA 7: HISTORIAL DE TAREAS -->
-          <section class="page-section" id="page-6">
+          <!-- PÁGINA 7: HISTORIAL DE TAREAS -->
+          <section class="page-section" id="page-7">
             <div class="page-header">
               <h2>Historial de Tareas &amp; Reportes</h2>
               <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -1211,21 +1396,24 @@
               <div class="grid-3">
                 <div class="field">
                   <label for="log-cat">Categoría</label>
-                  <select id="log-cat">
+                  <select id="log-cat" onchange="persistDraftLog()">
                     <option value="RED / DHCP">RED / DHCP</option>
-                    <option value="GLASSFISH / LINUX">GLASSFISH / LINUX</option>
+                    <option value="GLASSFISH">GLASSFISH</option>
+                    <option value="ARCHIVOS .WAR">ARCHIVOS .WAR</option>
+                    <option value="LINUX / APACHE">LINUX / APACHE</option>
                     <option value="ACTIVE DIRECTORY">ACTIVE DIRECTORY</option>
+                    <option value="PERMISOS">PERMISOS</option>
                     <option value="SOPORTE / MANTENIMIENTO">SOPORTE / MANTENIMIENTO</option>
                   </select>
                 </div>
-                <div class="field" style="grid-column: span 2;">
+                <div class="field log-title-col">
                   <label for="log-title">Título o Equipo / Servidor</label>
-                  <input type="text" id="log-title" placeholder="Ej. Reinicio HighDomain en casandra tras despliegue .war" />
+                  <input type="text" id="log-title" placeholder="Ej. Despliegue en HighDomain o reserva DHCP" oninput="persistDraftLog()" />
                 </div>
               </div>
               <div class="field">
                 <label for="log-desc">Detalle de la tarea realizada</label>
-                <textarea id="log-desc" rows="2" placeholder="Describe comandos aplicados, IP asignada o tarea completada..."></textarea>
+                <textarea id="log-desc" rows="2" placeholder="Describe comandos aplicados, IP asignada o tarea completada..." oninput="persistDraftLog()"></textarea>
               </div>
               <button class="btn" onclick="addLog()">+ Guardar en Historial de Tareas</button>
             </div>
@@ -1246,23 +1434,114 @@
   <script>
     const USERS = {
       eruiz: "ed2510",
-      dcedeno: "dwood2612",
-      aimoreno: "Lucas.1910",
       jamoreno: "100508",
-      gramos: "gr1515"
+      gramos: "gr1515",
+      aimoreno: "Lucas.1910",
+      dcedeno: "dwood2612"
     };
 
     const PAGE_NAMES = [
       "CALCULADORA IPV4 / CIDR",
       "BLOQUE ESTÁTICO DHCP",
       "DOMINIOS GLASSFISH",
+      "ARCHIVOS .WAR",
       "COMANDOS LINUX & APACHE",
       "ACTIVE DIRECTORY & CLAVES",
       "PERMISOS LINUX",
       "HISTORIAL DE TAREAS"
     ];
 
+    const MENU_LABELS = [
+      "Calculadora IPv4 / CIDR",
+      "Bloque Estático DHCP",
+      "Dominios GlassFish",
+      "Archivos .war",
+      "Comandos Linux & Apache",
+      "Active Directory & Claves",
+      "Permisos Linux",
+      "Historial de Tareas"
+    ];
+
+    const STATE_KEY = "infraops_console_state_v1";
+    const LOG_KEY = "infraops_notebook_logs_v1";
+
     let currentPage = 0;
+
+    function loadSavedState() {
+      try {
+        return JSON.parse(localStorage.getItem(STATE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveWorkspaceState(partial = {}) {
+      const prev = loadSavedState();
+      const next = {
+        ...prev,
+        ...partial,
+        page: currentPage,
+        inputs: {
+          ...(prev.inputs || {}),
+          ipInput: document.getElementById("ip-input")?.value ?? "192.168.10.50",
+          cidrSelect: document.getElementById("cidr-select")?.value ?? "24",
+          dhcpHost: document.getElementById("dhcp-host")?.value ?? "pc-soporte-01",
+          dhcpMac: document.getElementById("dhcp-mac")?.value ?? "00:11:22:33:44:55",
+          dhcpIp: document.getElementById("dhcp-ip")?.value ?? "192.168.10.120",
+          gfDomain: document.getElementById("gf-domain")?.value ?? "HighDomain",
+          warDomain: document.getElementById("war-domain")?.value ?? "HighDomain",
+          warInstance: document.getElementById("war-instance")?.value ?? "instance1",
+          warFile: document.getElementById("war-file")?.value ?? "aplicacion.war",
+          cliService: document.getElementById("cli-service")?.value ?? "apache2",
+          adUser: document.getElementById("ad-user")?.value ?? "jdoe",
+          adPass: document.getElementById("ad-pass")?.value ?? "TempPass#2026",
+          permOwner: document.getElementById("perm-owner")?.value ?? "root:root",
+          permMode: document.getElementById("perm-mode")?.value ?? "0755",
+          permPath: document.getElementById("perm-path")?.value ?? "/var/www/html",
+          logCat: document.getElementById("log-cat")?.value ?? "RED / DHCP",
+          logTitle: document.getElementById("log-title")?.value ?? "",
+          logDesc: document.getElementById("log-desc")?.value ?? ""
+        }
+      };
+      localStorage.setItem(STATE_KEY, JSON.stringify(next));
+    }
+
+    function restoreSavedInputs() {
+      const state = loadSavedState();
+      const savedInputs = state.inputs || {};
+      const map = {
+        "ip-input": savedInputs.ipInput,
+        "cidr-select": savedInputs.cidrSelect,
+        "dhcp-host": savedInputs.dhcpHost,
+        "dhcp-mac": savedInputs.dhcpMac,
+        "dhcp-ip": savedInputs.dhcpIp,
+        "gf-domain": savedInputs.gfDomain,
+        "war-domain": savedInputs.warDomain,
+        "war-instance": savedInputs.warInstance,
+        "war-file": savedInputs.warFile,
+        "cli-service": savedInputs.cliService,
+        "ad-user": savedInputs.adUser,
+        "ad-pass": savedInputs.adPass,
+        "perm-owner": savedInputs.permOwner,
+        "perm-mode": savedInputs.permMode,
+        "perm-path": savedInputs.permPath,
+        "log-cat": savedInputs.logCat,
+        "log-title": savedInputs.logTitle,
+        "log-desc": savedInputs.logDesc
+      };
+
+      Object.entries(map).forEach(([id, val]) => {
+        if (val !== undefined && val !== null) {
+          const el = document.getElementById(id);
+          if (el) el.value = val;
+        }
+      });
+
+      const savedPage = Number.isInteger(state.page) && state.page >= 0 && state.page < PAGE_NAMES.length
+        ? state.page
+        : 0;
+      return savedPage;
+    }
 
     const loginForm = document.getElementById("login-form");
     loginForm.addEventListener("submit", (e) => {
@@ -1273,6 +1552,7 @@
 
       if (USERS[u] && USERS[u] === p) {
         sessionStorage.setItem("infraops_user", u);
+        localStorage.setItem(STATE_KEY, JSON.stringify({ ...loadSavedState(), lastUser: u }));
         err.textContent = "";
         showApp(u);
       } else {
@@ -1289,6 +1569,8 @@
     }
 
     function logout() {
+      saveWorkspaceState();
+      closeDropdown();
       sessionStorage.removeItem("infraops_user");
       document.getElementById("app-screen").style.display = "none";
       document.getElementById("app-bg-layer").style.display = "none";
@@ -1297,25 +1579,65 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      const saved = sessionStorage.getItem("infraops_user");
-      if (saved && USERS[saved]) {
-        showApp(saved);
+      const savedSessionUser = sessionStorage.getItem("infraops_user");
+      const savedStateUser = loadSavedState().lastUser;
+      const activeUser = (savedSessionUser && USERS[savedSessionUser])
+        ? savedSessionUser
+        : (savedStateUser && USERS[savedStateUser] ? savedStateUser : null);
+
+      if (activeUser) {
+        sessionStorage.setItem("infraops_user", activeUser);
+        showApp(activeUser);
       }
+    });
+
+    /* ================= MENÚ DESPLEGABLE ================= */
+    function toggleDropdown(event) {
+      event.stopPropagation();
+      const menu = document.getElementById("dropdown-menu");
+      const btn = document.getElementById("dropdown-btn");
+      const isOpen = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function closeDropdown() {
+      const menu = document.getElementById("dropdown-menu");
+      const btn = document.getElementById("dropdown-btn");
+      if (menu) menu.classList.remove("open");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+
+    function selectFromDropdown(index) {
+      openPage(index);
+      closeDropdown();
+    }
+
+    document.addEventListener("click", (e) => {
+      const dropdown = document.getElementById("module-dropdown");
+      if (dropdown && !dropdown.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDropdown();
     });
 
     function openPage(index) {
       currentPage = index;
       document.body.setAttribute("data-page", String(index));
 
-      const tabs = document.querySelectorAll(".tab-btn");
+      const dropItems = document.querySelectorAll(".dropdown-item");
       const pages = document.querySelectorAll(".page-section");
 
-      tabs.forEach((t, i) => t.classList.toggle("active", i === index));
+      dropItems.forEach((d, i) => d.classList.toggle("active", i === index));
       pages.forEach((p, i) => p.classList.toggle("active", i === index));
 
+      document.getElementById("dropdown-current-label").textContent = MENU_LABELS[index];
       document.getElementById("page-indicator").textContent = PAGE_NAMES[index];
       document.getElementById("btn-prev").disabled = index === 0;
       document.getElementById("btn-next").disabled = index === PAGE_NAMES.length - 1;
+      saveWorkspaceState({ page: index });
     }
 
     function changePage(delta) {
@@ -1331,6 +1653,20 @@
         const orig = btn.textContent;
         btn.textContent = "Copiado";
         setTimeout(() => (btn.textContent = orig), 1400);
+
+        if (elementId === "dhcp-output") {
+          recordAutoTask("RED / DHCP", "Bloque DHCP copiado al portapapeles", text);
+        } else if (elementId.startsWith("gf-")) {
+          recordAutoTask("GLASSFISH", "Comando GlassFish copiado", text);
+        } else if (elementId.startsWith("war-")) {
+          recordAutoTask("ARCHIVOS .WAR", "Comando .war copiado", text);
+        } else if (elementId.startsWith("cli-")) {
+          recordAutoTask("LINUX / APACHE", "Comando Linux/Apache copiado", text);
+        } else if (elementId.startsWith("ad-")) {
+          recordAutoTask("ACTIVE DIRECTORY", "Comando Active Directory copiado", text);
+        } else if (elementId.startsWith("perm-")) {
+          recordAutoTask("PERMISOS", "Comando de permisos copiado", text);
+        }
       });
     }
 
@@ -1361,7 +1697,10 @@
       ].join(".");
     }
 
-    function calcSubnet() {
+    let subnetTimer = null;
+
+    function calcSubnet(shouldLog = false) {
+      saveWorkspaceState();
       const ipStr = document.getElementById("ip-input").value.trim();
       const cidr = parseInt(document.getElementById("cidr-select").value, 10);
       const ipInt = ipToInt(ipStr);
@@ -1380,87 +1719,106 @@
       const last = (bcast - 1) >>> 0;
       const hosts = Math.max(0, Math.pow(2, 32 - cidr) - 2);
 
-      document.getElementById("res-net").textContent = `${intToIp(net)}/${cidr}`;
-      document.getElementById("res-bcast").textContent = intToIp(bcast);
-      document.getElementById("res-mask").textContent = intToIp(mask);
-      document.getElementById("res-first").textContent = intToIp(first);
-      document.getElementById("res-last").textContent = intToIp(last);
-      document.getElementById("res-hosts").textContent = hosts.toLocaleString("es-VE");
+      const netStr = `${intToIp(net)}/${cidr}`;
+      const bcastStr = intToIp(bcast);
+      const maskStr = intToIp(mask);
+      const firstStr = intToIp(first);
+      const lastStr = intToIp(last);
+      const hostsStr = hosts.toLocaleString("es-VE");
+
+      document.getElementById("res-net").textContent = netStr;
+      document.getElementById("res-bcast").textContent = bcastStr;
+      document.getElementById("res-mask").textContent = maskStr;
+      document.getElementById("res-first").textContent = firstStr;
+      document.getElementById("res-last").textContent = lastStr;
+      document.getElementById("res-hosts").textContent = hostsStr;
+
+      if (shouldLog) {
+        clearTimeout(subnetTimer);
+        subnetTimer = setTimeout(() => {
+          recordAutoTask(
+            "RED / DHCP",
+            `Cálculo de subred ${netStr} (IP ${ipStr})`,
+            `Red: ${netStr} | Broadcast: ${bcastStr} | Máscara: ${maskStr} | Rango: ${firstStr} - ${lastStr} (${hostsStr} hosts)`
+          );
+        }, 800);
+      }
     }
 
-    function buildDhcp() {
+    let dhcpTimer = null;
+
+    function buildDhcp(shouldLog = false) {
+      saveWorkspaceState();
       const host = document.getElementById("dhcp-host").value.trim() || "equipo-01";
       const mac = document.getElementById("dhcp-mac").value.trim() || "00:00:00:00:00:00";
       const ip = document.getElementById("dhcp-ip").value.trim() || "192.168.10.100";
-      document.getElementById("dhcp-output").textContent =
-        `host ${host} { hardware ethernet ${mac}; fixed-address ${ip}; }`;
+      const block = `host ${host} { hardware ethernet ${mac}; fixed-address ${ip}; }`;
+      document.getElementById("dhcp-output").textContent = block;
+
+      if (shouldLog) {
+        clearTimeout(dhcpTimer);
+        dhcpTimer = setTimeout(() => {
+          recordAutoTask("RED / DHCP", `Reserva estática DHCP: ${host} (${ip})`, block);
+        }, 800);
+      }
     }
 
-    function buildGfCmd() {
+    function buildGfCmds() {
+      saveWorkspaceState();
       const domain = document.getElementById("gf-domain").value;
-      const action = document.getElementById("gf-action").value;
-      const bin = document.getElementById("gf-path").value.trim() || "/opt/glassfish/bin/asadmin";
-      const war = document.getElementById("gf-war").value.trim() || "/tmp/app.war";
-
-      let cmd = "";
-      if (action === "deploy") {
-        cmd = `${bin} deploy --force=true ${war}`;
-      } else if (action === "list-applications") {
-        cmd = `${bin} list-applications`;
-      } else {
-        cmd = `${bin} ${action} ${domain}`;
-      }
-      document.getElementById("gf-output").textContent = cmd;
+      const nodePath = `opt/oracle/glassfish/nodes/localhost-${domain}`;
+      document.getElementById("gf-node-path").textContent = `Ruta del nodo: ${nodePath}`;
+      document.getElementById("gf-start-cmd").textContent = `asadmin start-domain ${domain}`;
+      document.getElementById("gf-list-inst-cmd").textContent = `asadmin list-instances`;
+      document.getElementById("gf-start-inst-cmd").textContent = `asadmin start-instances --node localhost-${domain}`;
+      document.getElementById("gf-node-cd-cmd").textContent = `cd ${nodePath}`;
     }
 
-    function buildLinuxCmd() {
-      const preset = document.getElementById("lx-preset").value;
-      const param = document.getElementById("lx-param").value.trim() || "/var/log/syslog";
-      const map = {
-        tail: `tail -n 100 -f ${param}`,
-        grep: `grep -rnw '${param}' -e 'ERROR'`,
-        a2en: `sudo a2ensite ${param} && sudo systemctl reload apache2`,
-        a2dis: `sudo a2dissite ${param} && sudo systemctl reload apache2`,
-        rsync: `rsync -avz --progress ${param} /backup/`,
-        find: `find ${param} -type f -size +100M -exec ls -lh {} +`
-      };
-      document.getElementById("lx-output").textContent = map[preset];
+    function buildWarCmds() {
+      saveWorkspaceState();
+      const domain = document.getElementById("war-domain").value;
+      const instance = document.getElementById("war-instance").value.trim() || "instance1";
+      const rawWar = document.getElementById("war-file").value.trim() || "aplicacion.war";
+      const warFolder = rawWar.replace(/\.war$/i, "") || "aplicacion";
+      const warFile = rawWar.endsWith(".war") ? rawWar : `${warFolder}.war`;
+      const appPath = `opt/oracle/glassfish/nodes/localhost-${domain}/${instance}/applications/${warFolder}`;
+
+      document.getElementById("war-app-path").textContent = `Ruta: ${appPath}`;
+      document.getElementById("war-cd-cmd").textContent = `cd ${appPath}`;
+      document.getElementById("war-ls-cmd").textContent = `ls -la ${appPath}`;
+      document.getElementById("war-extract-cmd").textContent = `jar -xvf ${warFile}`;
+      document.getElementById("war-pack-cmd").textContent = `jar -cvf ${warFile} *`;
     }
 
-    function buildAdCmd() {
-      const action = document.getElementById("ad-action").value;
+    function buildCliCmds() {
+      saveWorkspaceState();
+      const svc = document.getElementById("cli-service").value.trim() || "apache2";
+      document.getElementById("cli-status-cmd").textContent = `systemctl status ${svc} --no-pager`;
+      document.getElementById("cli-config-cmd").textContent = `apachectl configtest`;
+      document.getElementById("cli-log-cmd").textContent = `tail -n 100 /var/log/${svc}/error.log`;
+    }
+
+    function buildAdCmds() {
+      saveWorkspaceState();
       const user = document.getElementById("ad-user").value.trim() || "usuario";
-      const map = {
-        unlock: `Unlock-ADAccount -Identity ${user}`,
-        info: `Get-ADUser -Identity ${user} -Properties LockedOut,Enabled,PasswordLastSet`,
-        enable: `Enable-ADAccount -Identity ${user}`,
-        disable: `Disable-ADAccount -Identity ${user}`
-      };
-      document.getElementById("ad-output").textContent = map[action];
+      const pass = document.getElementById("ad-pass").value || "ClaveTemp#2026";
+      document.getElementById("ad-unlock-cmd").textContent = `Unlock-ADAccount -Identity "${user}"`;
+      document.getElementById("ad-reset-cmd").textContent =
+        `Set-ADAccountPassword -Identity "${user}" -NewPassword (ConvertTo-SecureString "${pass}" -AsPlainText -Force) -Reset`;
     }
 
-    function genPassword() {
-      const len = Math.min(64, Math.max(8, parseInt(document.getElementById("pw-len").value, 10) || 16));
-      const useSym = document.getElementById("pw-symbols").checked;
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789" + (useSym ? "@#$%&*_-+=!?" : "");
-      let out = "";
-      const arr = new Uint32Array(len);
-      crypto.getRandomValues(arr);
-      for (let i = 0; i < len; i++) {
-        out += chars[arr[i] % chars.length];
-      }
-      document.getElementById("pw-output").textContent = out;
-    }
-
-    function buildPermCmd() {
-      const mode = document.getElementById("perm-mode").value;
+    function buildPermCmds() {
+      saveWorkspaceState();
       const owner = document.getElementById("perm-owner").value.trim() || "root:root";
-      const target = document.getElementById("perm-target").value.trim() || "/var/www/html";
-      document.getElementById("chmod-output").textContent = `chmod ${mode} ${target}`;
-      document.getElementById("chown-output").textContent = `chown -R ${owner} ${target}`;
+      const mode = document.getElementById("perm-mode").value.trim() || "0755";
+      const path = document.getElementById("perm-path").value.trim() || "/var/www/html";
+      document.getElementById("perm-chown-cmd").textContent = `chown -R ${owner} ${path}`;
+      document.getElementById("perm-chmod-cmd").textContent = `chmod -R ${mode} ${path}`;
     }
 
-    const LOG_KEY = "infraops_notebook_logs_v1";
+    function persistDraftLog() {
+      saveWorkspaceState();
+    }
 
     function getLogs() {
       try {
@@ -1475,25 +1833,37 @@
       renderLogs();
     }
 
-    function addLog() {
-      const cat = document.getElementById("log-cat").value;
-      const title = document.getElementById("log-title").value.trim();
-      const desc = document.getElementById("log-desc").value.trim();
-      if (!title) return;
-
+    function pushLogEntry(cat, title, desc) {
       const logs = getLogs();
       logs.unshift({
-        id: Date.now(),
+        id: Date.now() + Math.floor(Math.random() * 1000),
         cat,
         title,
         desc,
         user: sessionStorage.getItem("infraops_user") || "operador",
         date: new Date().toLocaleString("es-VE")
       });
+      saveLogs(logs);
+    }
 
+    function recordAutoTask(cat, title, desc) {
+      if (!sessionStorage.getItem("infraops_user")) return;
+      const logs = getLogs();
+      const latest = logs[0];
+      if (latest && latest.title === title && latest.desc === desc) return;
+      pushLogEntry(cat, title, desc);
+    }
+
+    function addLog() {
+      const cat = document.getElementById("log-cat").value;
+      const title = document.getElementById("log-title").value.trim();
+      const desc = document.getElementById("log-desc").value.trim();
+      if (!title) return;
+
+      pushLogEntry(cat, title, desc);
       document.getElementById("log-title").value = "";
       document.getElementById("log-desc").value = "";
-      saveLogs(logs);
+      saveWorkspaceState();
     }
 
     function deleteLog(id) {
@@ -1513,10 +1883,10 @@
         .map(
           (l) => `
           <div class="log-item">
-            <div>
+            <div class="log-item-body">
               <div class="log-meta">
                 <span class="log-tag">${l.cat}</span>
-                <strong>${l.user}</strong> // ${l.date}
+                <strong>${l.user}</strong> <span>// ${l.date}</span>
               </div>
               <div style="font-weight:700; margin-bottom:0.25rem;">${l.title}</div>
               <div style="font-size:0.86rem; color:#e4e4e7;">${l.desc || "Sin observaciones adicionales."}</div>
@@ -1529,13 +1899,16 @@
     }
 
     function exportLogs() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(getLogs(), null, 2));
+      const logs = getLogs();
+      const filename = `historial_tareas_infraops_${new Date().toISOString().slice(0, 10)}.json`;
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(logs, null, 2));
       const a = document.createElement("a");
       a.setAttribute("href", dataStr);
-      a.setAttribute("download", `historial_tareas_infraops_${new Date().toISOString().slice(0, 10)}.json`);
+      a.setAttribute("download", filename);
       document.body.appendChild(a);
       a.click();
       a.remove();
+      recordAutoTask("SOPORTE / MANTENIMIENTO", `Exportación de historial (${filename})`, `Se exportaron ${logs.length} registros en formato JSON.`);
     }
 
     function importLogs(event) {
@@ -1547,6 +1920,7 @@
           const imported = JSON.parse(e.target.result);
           if (Array.isArray(imported)) {
             saveLogs(imported);
+            recordAutoTask("SOPORTE / MANTENIMIENTO", `Importación de historial (${file.name})`, `Se cargaron ${imported.length} registros desde JSON.`);
           }
         } catch {
           alert("El archivo JSON no tiene un formato válido.");
@@ -1557,15 +1931,16 @@
 
     function initTools() {
       initCidrOptions();
-      calcSubnet();
-      buildDhcp();
-      buildGfCmd();
-      buildLinuxCmd();
-      buildAdCmd();
-      genPassword();
-      buildPermCmd();
+      const savedPage = restoreSavedInputs();
+      calcSubnet(false);
+      buildDhcp(false);
+      buildGfCmds();
+      buildWarCmds();
+      buildCliCmds();
+      buildAdCmds();
+      buildPermCmds();
       renderLogs();
-      openPage(0);
+      openPage(savedPage);
     }
   </script>
 </body>
